@@ -7,6 +7,7 @@ Metadata lines use the `[#]` marker and describe the score. They are fully typed
 | `title`       | string                | Score title.                             |
 | `author`      | string or string list | Lyricist or text author.                 |
 | `composer`    | string or string list | Composer.                                |
+| `arranger`    | string or string list | Arranger.                                |
 | `verses`      | number                | Number of lyric verses.                  |
 | `meter`       | number list           | Metrical structure, when relevant.       |
 | `release`     | number                | Release year.                            |
