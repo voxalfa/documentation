@@ -93,10 +93,19 @@ You can also create a custom name and use it in a header row. See [Advanced styl
 | `font-stretch` | string                   | `ultra-condensed`, `extra-condensed`, `condensed`, `semi-condensed`, `normal`, `semi-expanded`, `expanded`, `extra-expanded`, or `ultra-expanded`. |
 | `font-weight`  | string                   | `thin`, `extra-light`, `light`, `normal`, `medium`, `semibold`, `bold`, `extra-bold`, or `black`.                                                  |
 | `color`        | string                   | Text color.                                                                                                                                        |
+| `underline`    | number                   | Underline thickness. Must be positive.                                                                                                             |
 | `margin`       | number                   | Margin on all sides.                                                                                                                               |
 | `padding`      | number                   | Padding on all sides.                                                                                                                              |
 
 Margin and padding also accept side modifiers: `-top`, `-right`, `-bottom`, `-left`, `-x`, and `-y`.
+
+`underline` draws a line under the text. For `note-text` and `lyrics-text` it sets the thickness of the line already drawn by slurs and backticks (see [Solfa](./body/solfa.md#prolongation-and-slurs) and [Advanced lyric alignment](./body/lyrics-alignment.md#underlining-and-slurs)); for any other text style it underlines the text directly.
+
+```voxalfa fragment
+;; @style name="title-text" | underline={2}
+;; @style name="note-text" | underline={2}
+;; @style name="lyrics-text" | underline={1.5}
+```
 
 ```voxalfa fragment
 ;; @style name="title-text" | margin-bottom={12} | padding={4}
