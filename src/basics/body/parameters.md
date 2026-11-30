@@ -105,7 +105,7 @@ Dynamics are declared at sub-section level. They can be repeated in every sub-se
 [A] |d :r !m :f ||
 ```
 
-`p` sets a piano dynamic at the first note, `cresc:1..2` starts a crescendo at the second note and includes the third note, and `f:3` sets forte at the fourth note. A value without an index is placed at the first note. Indices describe a note’s position in the pulse grid, not its ordinal number; see [Indexing system](./indexing.md).
+`p` sets a piano dynamic at the first note, `cresc:1..2` starts a crescendo at the second note and includes the third note, and `f:3` sets forte at the fourth note. A value without an index is placed at the first note. Indices follow pulse positions, so notes inside a divided pulse use fractional values such as `0.5` or `0.25`; see [Indexing system](./indexing.md).
 
 `decresc` and `dim` are equivalent (both gradually soften).
 

@@ -54,7 +54,11 @@ Add the pulse number to find the final index. Here, the second note of pulse `2`
 
 Rests and prolonged notes still take their place and move the count forward.
 
-All indexed values in a section use the same grid. Use `value:index` for a single note or `value:start..end` for a range:
+All indexed values in a section use the same indices, starting at `0` for the section that declares them. By default, a section's indexable range ends at its last note.
+
+Starting the next section with `<<` extends that indexable end into the merged section. This lets a range cross the boundary, while parameters declared in the merged section still start at `0` for that section.
+
+Use `value:index` for a single note or `value:start..end` for a range:
 
 ```voxalfa fragment
 [$] key={C, G:4}
@@ -103,9 +107,9 @@ This starts the crescendo at `m` and includes `s`. Visually, the hairpin stops a
 
 ## Across sections
 
-`--` restarts the index at `0` for the next section. `<<` continues it. Sub-sections created with `++` use the same indices as their section.
+`--` and `<<` both start a new section, and declarations in the new section use `0` for its first note. Sub-sections created with `++` only split voices and lyrics; they do not shift indices, so each sub-section starts at `0` for its first note.
 
-Merged sections are useful for ranges that continue across a section boundary:
+The difference is the indexable end: `--` ends it at the previous section, while `<<` extends it into the new section. A range declared in the first section can therefore finish in the merged section:
 
 ```voxalfa fragment
 [$] dynamics={p:2, cresc:2..5, f:5}
@@ -121,4 +125,16 @@ Merged sections are useful for ranges that continue across a section boundary:
 [S] |s :l !t :d+1 ||
 ```
 
-If you do not need continuous indexing, use `--` instead.
+Parameters declared in the merged section are still local to that section:
+
+```voxalfa fragment
+[S] |d :r !m :f ||
+
+<<
+
+[$] tempo={adagio:0}
+
+[S] |s :l !t :d+1 ||
+```
+
+Here `adagio` applies to the first note of the second section.

@@ -42,7 +42,7 @@ Merging is mainly useful for indexing: it lets a dynamic range continue across a
 
 ## Sub-sections with `++`
 
-Sub-sections are how per-voice lyrics and independent `dynamics` markings are written. `++` splits the declarations of one section into sub-sections. Indices continue across sub-sections, but each sub-section can contain a different set of voices and lyrics:
+Sub-sections are how per-voice lyrics and independent `dynamics` markings are written. `++` splits the voices and lyrics of one section into sub-sections. Sub-sections do not shift the index grid: each sub-section starts again at `0` for its first note, and each sub-section can contain a different set of voices and lyrics:
 
 ```voxalfa fragment
 [S] |d :r !m :f ||
