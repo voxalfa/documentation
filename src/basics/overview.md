@@ -61,7 +61,7 @@ A Voxalfa file has two parts separated by `---`:
 
 The **header** contains metadata (`[#]`), initial parameters (`[$]`), and language directives (`;; @`). It describes the score but does not contain notes.
 
-The **body** contains sections. Each section holds one or more sub-sections with solfa lines and their lyrics. Sections are separated by `--` or `<<`, and sub-sections by `++`. These separators are covered in [Body](./body.md).
+The **body** contains sections. Each section holds one or more sub-sections with solfa lines and their lyrics. Sections are separated by `--`, and sub-sections by `++`. These separators are covered in [Body](./body.md).
 
 ## Annotations
 

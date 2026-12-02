@@ -10,7 +10,7 @@ Examples in this chapter often show alternative values for the same key. In a re
 | ------- | ------------------------------ | -------------------------------- |
 | Number  | `100`, `1.5`, `3`              | Integers and floats.             |
 | String  | `"Hello"`, `"mg"`              | Delimited by double quotes.      |
-| Boolean | Reserved                       | Planned for future options.      |
+| Boolean | `true`, `false`                | Logical values.                  |
 | Builtin | `C`, `allegro`, `S`, `fermata` | Predefined constants; see [Builtins](./builtins.md). |
 
 ## Strings
@@ -48,7 +48,7 @@ Some parameters expect a list of numbers, such as the time signature:
 
 ## Booleans
 
-Boolean values are reserved for future options. No current metadata field or parameter uses them yet.
+Boolean values are written as `true` or `false`, without quotes. Some options accept boolean values.
 
 ## Lists
 

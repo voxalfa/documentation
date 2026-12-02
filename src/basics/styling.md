@@ -177,3 +177,29 @@ The default layout uses the `header-row` style for its first two rows. The defau
 Header rows render in declaration order. Each row shares the printable width equally between its non-empty cells, and text wraps when it is too wide.
 
 Any `@header-row` replaces the default header layout. The `@header` margin and padding still apply to the custom layout.
+
+## Footer
+
+`@footer` controls the footer box. The footer box height is the page bottom margin, so oversized footer content is clipped rather than expanding the page. `center={true|false}` centers the rows vertically in the margin; `false` aligns them to the top. It defaults to `true`. `padding` insets the rows.
+
+```voxalfa fragment
+;; @footer margin-top={8} | padding={4} | center={true}
+```
+
+`margin-top` reserves space above the footer and therefore reduces the available body height.
+
+`@footer-row` works like `@header-row`, but renders at the bottom of every page. Each row accepts the same `left`, `center`, `right`, and `style` options, and the same cell style syntax.
+
+```voxalfa fragment
+;; @footer-row left="Page {{page}}" | left-style="footer-text"
+;; @footer-row center="{{title}}" | center-style="footer-text" | right="{{composer}}" | right-style="footer-text"
+```
+
+Footer templates use the same metadata fields as header templates, plus `{{page}}` for the current page number.
+
+```text
+{{page}} {{title}} {{author}} {{composer}} {{key}} {{time}}
+{{tempo}} {{meter}} {{language}} {{description}}
+```
+
+Without any `@footer-row`, Voxalfa shows the page number only when the score has more than one page. As soon as a `@footer-row` is declared, the custom footer replaces that default and renders on every page. Use `@footer` margins and padding to position the footer box.

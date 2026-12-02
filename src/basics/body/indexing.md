@@ -54,9 +54,7 @@ Add the pulse number to find the final index. Here, the second note of pulse `2`
 
 Rests and prolonged notes still take their place and move the count forward.
 
-All indexed values in a section use the same indices, starting at `0` for the section that declares them. By default, a section's indexable range ends at its last note.
-
-Starting the next section with `<<` extends that indexable end into the merged section. This lets a range cross the boundary, while parameters declared in the merged section still start at `0` for that section.
+All indexed values in a section use the same indices, starting at `0` for the section that declares them. An index can go past the section's last note: the count continues into the following sections. The next section still starts again at `0` for the values it declares.
 
 Use `value:index` for a single note or `value:start..end` for a range:
 
@@ -81,23 +79,23 @@ Here `p` is on `d`, the crescendo starts at `m` and includes `s`, and `f` is on 
 
 When no index is written, the parameter uses its default position:
 
-| Parameter       | Default position   |
-| --------------- | ------------------ |
-| `key`           | start of section   |
-| `tempo` static  | start of section   |
-| `tempo` gradual | whole section      |
-| `dynamics`      | first note         |
-| `touches`       | first note         |
-| `mark={S/C}`    | start of section   |
-| `mark={F/TC}`   | end of section     |
-| `jump`          | end of section     |
-| `barline`       | start of section   |
+| Parameter       | Default position |
+| --------------- | ---------------- |
+| `key`           | start of section |
+| `tempo` static  | start of section |
+| `tempo` gradual | whole section    |
+| `dynamics`      | first note       |
+| `touches`       | first note       |
+| `mark={S/C}`    | start of section |
+| `mark={F/TC}`   | end of section   |
+| `jump`          | end of section   |
+| `barline`       | start of section |
 
 `label`, `time`, `ending`, and `repeat` are not indexed values.
 
 ## Ranges
 
-A range uses `start..end` and is inclusive. Both endpoints must match note starts. The end note receives the final value.
+A range uses `start..end` and is inclusive. Both endpoints must match note starts, and the end may lie in a following section. The end note receives the final value.
 
 ```voxalfa fragment
 [$] dynamics={cresc:0.5..1}
@@ -107,9 +105,9 @@ This starts the crescendo at `m` and includes `s`. Visually, the hairpin stops a
 
 ## Across sections
 
-`--` and `<<` both start a new section, and declarations in the new section use `0` for its first note. Sub-sections created with `++` only split voices and lyrics; they do not shift indices, so each sub-section starts at `0` for its first note.
+`--` starts a new section. Values declared in the new section use `0` for its first note. Sub-sections created with `++` only split voices and lyrics; they do not shift indices, so each sub-section starts at `0` for its first note.
 
-The difference is the indexable end: `--` ends it at the previous section, while `<<` extends it into the new section. A range declared in the first section can therefore finish in the merged section:
+Indices declared in the previous section keep counting into the next one. A range can therefore finish after a section boundary:
 
 ```voxalfa fragment
 [$] dynamics={p:2, cresc:2..5, f:5}
@@ -118,20 +116,22 @@ The difference is the indexable end: `--` ends it at the previous section, while
 ;    0  1  2  3
 [S] |d :r !m :f ||
 
-<<
+--
 
 ;    ...f
-;    4  5  6  7
+;    4  5  6  7   continued
+;    0  1  2  3   local
 [S] |s :l !t :d+1 ||
 ```
 
-Parameters declared in the merged section are still local to that section:
+The first section counts to `3`, so `4` and `5` point to the first and second notes of the second section. Values declared in the second section are still local to it:
 
 ```voxalfa fragment
 [S] |d :r !m :f ||
 
-<<
+--
 
+;    0  1  2  3
 [$] tempo={adagio:0}
 
 [S] |s :l !t :d+1 ||

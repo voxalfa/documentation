@@ -6,7 +6,7 @@ Time signatures are declared at a section boundary and stay in effect until chan
 
 Sections are independent of the final rendering. The renderer decides where to break systems and pages.
 
-The separator between sections also determines whether indices restart or continue. See [Indexing system](./indexing.md).
+Indices restart at `0` in each section, but a value can still reach into the following sections. See [Indexing system](./indexing.md).
 
 ## New sections with `--`
 
@@ -22,23 +22,22 @@ The separator between sections also determines whether indices restart or contin
 [S] |s :l !t :d+1 ||
 ```
 
-## Merged sections with `<<`
-
-`<<` starts a new section but continues the indices from the previous section:
+A value declared in one section can still reach past its last note by continuing the count into the following sections. The new section keeps its own `0`-based indices:
 
 ```voxalfa fragment
+[$] dynamics={cresc:0..5}
+
 ;    0  1  2  3
 [S] |d :r !m :f ||
 
-<<
+--
 
-;    4  5  6  7
+;    4  5  6  7   continued
+;    0  1  2  3   local
 [S] |s :l !t :d+1 ||
 ```
 
-A merged section must contain the same voices, in the same order, as the section it continues.
-
-Merging is mainly useful for indexing: it lets a dynamic range continue across a section boundary. If you only want a new section, use `--`. See [Indexing across sections](./indexing.md#across-sections).
+Here `cresc` starts on `d` and ends on the second note of the next section. See [Indexing across sections](./indexing.md#across-sections).
 
 ## Sub-sections with `++`
 
