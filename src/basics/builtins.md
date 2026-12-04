@@ -105,6 +105,23 @@ The `voices` list is an ordered pattern and is not limited to SATB. Use any sequ
 [$] voices={S,S,A,A,T,T}
 ```
 
+### Meters
+
+Meters describe the syllable pattern of the text. They can be written as abbreviations or as explicit syllable counts.
+
+- `SM`: short meter, `6.6.8.6`.
+- `CM`: common meter, `8.6.8.6`.
+- `LM`: long meter, `8.8.8.8`.
+- `PM`: peculiar meter, irregular.
+- `SMD`, `CMD`, `LMD`, `PMD`: doubled forms of the above.
+- A number list: explicit syllables per line, such as `{8,6,8,6}`.
+
+```voxalfa fragment
+[#] meter={CM}
+[#] meter={CMD}
+[#] meter={8,6,8,6}
+```
+
 ### Jumps
 
 Jumps control navigation during playback and are rendered as jump labels.

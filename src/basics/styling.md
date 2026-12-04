@@ -45,6 +45,17 @@ The vertical spacing is calculated as follows:
 
 Padding adds space inside the block, and margin adds space outside it. By default, the header has a bottom margin of `20` and each system has a bottom margin of `10`.
 
+`@system` also controls the column grid:
+
+| Option        | Description                         |
+| ------------- | ----------------------------------- |
+| `min-column`     | Minimum column width. Default: `13.5`. |
+| `column-padding` | Extra padding per column. Default: `2`. |
+
+```voxalfa fragment
+;; @system margin-bottom={10} | min-column={16} | column-padding={3}
+```
+
 ## Text styles
 
 Use `@style` to change the font, color, and spacing of text. Every style needs a `name`.
@@ -98,6 +109,19 @@ You can also create a custom name and use it in a header row. See [Advanced styl
 | `padding`      | number                   | Padding on all sides.                                                                                                                              |
 
 Margin and padding also accept side modifiers: `-top`, `-right`, `-bottom`, `-left`, `-x`, and `-y`.
+
+### Row spacing
+
+The `note-text` and `lyrics-text` styles also control the height of their system rows. A row's height is the text line height plus the style's top and bottom margins.
+
+Use vertical margins to change spacing between rows without moving the text horizontally:
+
+```voxalfa fragment
+;; @style name="note-text" | margin-top={2} | margin-bottom={6}
+;; @style name="lyrics-text" | margin-top={3} | margin-bottom={3}
+```
+
+Horizontal margins on `note-text` and `lyrics-text` still affect note and lyric placement, so use `margin-top` and `margin-bottom` for row spacing.
 
 `underline` draws a line under the text. For `note-text` and `lyrics-text` it sets the thickness of the line already drawn by slurs and backticks (see [Solfa](./body/solfa.md#prolongation-and-slurs) and [Advanced lyric alignment](./body/lyrics-alignment.md#underlining-and-slurs)); for any other text style it underlines the text directly.
 
