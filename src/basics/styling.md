@@ -47,10 +47,12 @@ Padding adds space inside the block, and margin adds space outside it. By defaul
 
 `@system` also controls the column grid:
 
-| Option        | Description                         |
-| ------------- | ----------------------------------- |
-| `min-column`     | Minimum column width. Default: `13.5`. |
-| `column-padding` | Extra padding per column. Default: `2`. |
+| Option           | Description                                   |
+| ---------------- | --------------------------------------------- |
+| `min-column`     | Minimum column width. Default: `13.5`.        |
+| `column-padding` | Extra padding per column. Default: `2`.       |
+| `barline-stroke` | Barline and accent thickness. Default: `1.2`. |
+| `brace-stroke`   | Brace thickness. Default: `1.2`.              |
 
 ```voxalfa fragment
 ;; @system margin-bottom={10} | min-column={16} | column-padding={3}
@@ -96,17 +98,18 @@ You can also create a custom name and use it in a header row. See [Advanced styl
 
 ### Style properties
 
-| Property       | Value                    | Description                                                                                                                                        |
-| -------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `font-family`  | string                   | Font family.                                                                                                                                       |
-| `font-size`    | number                   | Font size. Must be positive.                                                                                                                       |
-| `font-style`   | `"normal"` or `"italic"` | Font style.                                                                                                                                        |
-| `font-stretch` | string                   | `ultra-condensed`, `extra-condensed`, `condensed`, `semi-condensed`, `normal`, `semi-expanded`, `expanded`, `extra-expanded`, or `ultra-expanded`. |
-| `font-weight`  | string                   | `thin`, `extra-light`, `light`, `normal`, `medium`, `semibold`, `bold`, `extra-bold`, or `black`.                                                  |
-| `color`        | string                   | Text color.                                                                                                                                        |
-| `underline`    | number                   | Underline thickness. Must be positive.                                                                                                             |
-| `margin`       | number                   | Margin on all sides.                                                                                                                               |
-| `padding`      | number                   | Padding on all sides.                                                                                                                              |
+| Property           | Value                    | Description                                                                                                                                        |
+| ------------------ | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `font-family`      | string                   | Font family.                                                                                                                                       |
+| `font-size`        | number                   | Font size. Must be positive.                                                                                                                       |
+| `font-style`       | `"normal"` or `"italic"` | Font style.                                                                                                                                        |
+| `font-stretch`     | string                   | `ultra-condensed`, `extra-condensed`, `condensed`, `semi-condensed`, `normal`, `semi-expanded`, `expanded`, `extra-expanded`, or `ultra-expanded`. |
+| `font-weight`      | string                   | `thin`, `extra-light`, `light`, `normal`, `medium`, `semibold`, `bold`, `extra-bold`, or `black`.                                                  |
+| `color`            | string                   | Text color.                                                                                                                                        |
+| `underline-stroke` | number                   | Underline thickness.                                                                                                                               |
+| `underline-gap`    | number                   | Space between the text and its underline, in user units.                                                                                           |
+| `margin`           | number                   | Margin on all sides.                                                                                                                               |
+| `padding`          | number                   | Padding on all sides.                                                                                                                              |
 
 Margin and padding also accept side modifiers: `-top`, `-right`, `-bottom`, `-left`, `-x`, and `-y`.
 
@@ -123,12 +126,12 @@ Use vertical margins to change spacing between rows without moving the text hori
 
 Horizontal margins on `note-text` and `lyrics-text` still affect note and lyric placement, so use `margin-top` and `margin-bottom` for row spacing.
 
-`underline` draws a line under the text. For `note-text` and `lyrics-text` it sets the thickness of the line already drawn by slurs and backticks (see [Solfa](./body/solfa.md#prolongation-and-slurs) and [Advanced lyric alignment](./body/lyrics-alignment.md#underlining-and-slurs)); for any other text style it underlines the text directly.
+`underline-stroke` draws a line under the text and sets its thickness. For `note-text` and `lyrics-text` it sets the thickness of the line already drawn by slurs and backticks (see [Solfa](./body/solfa.md#prolongation-and-slurs) and [Advanced lyric alignment](./body/lyrics-alignment.md#underlining-and-slurs)); for any other text style it underlines the text directly. `underline-gap` moves the line away from the text.
 
 ```voxalfa fragment
-;; @style name="title-text" | underline={2}
-;; @style name="note-text" | underline={2}
-;; @style name="lyrics-text" | underline={1.5}
+;; @style name="title-text" | underline-stroke={2} | underline-gap={4}
+;; @style name="note-text" | underline-stroke={2}
+;; @style name="lyrics-text" | underline-stroke={1.5}
 ```
 
 ```voxalfa fragment
