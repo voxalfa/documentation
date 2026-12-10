@@ -11,7 +11,7 @@ Examples in this chapter often show alternative values for the same key. In a re
 | Number  | `100`, `1.5`, `3`              | Integers and floats.             |
 | String  | `"Hello"`, `"mg"`              | Delimited by double quotes.      |
 | Boolean | `true`, `false`                | Logical values.                  |
-| Builtin | `C`, `allegro`, `S`, `fermata` | Predefined constants; see [Builtins](./builtins.md). |
+| Builtin | `C`, `S`, `fermata` | Predefined constants; see [Builtins](./builtins.md). |
 
 ## Strings
 
@@ -45,6 +45,8 @@ Some parameters expect a list of numbers, such as the time signature:
 [$] time={4,4}
 [$] time={3,4}
 ```
+
+Tempo values are numbers. The [`@tempo` directive](./styling.md#tempo-labels) only sets how a BPM value is displayed.
 
 ## Booleans
 

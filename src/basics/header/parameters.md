@@ -6,7 +6,7 @@ Initial parameters use the `[$]` marker and set the starting key, time signature
 | --------- | ----------------------- | ----------------------------------------------------------- |
 | `key`     | key                     | Initial [key signature](../builtins.md#keys).             |
 | `time`    | number list of length 2 | Time signature, for example `{4,4}`.                        |
-| `tempo`   | static tempo            | Initial [tempo](../builtins.md#tempos) name or BPM value. |
+| `tempo`   | number                  | Initial [tempo](../builtins.md#tempos) in BPM.            |
 | `voices`  | voice list              | [Voices](../builtins.md#voices) available in the body.    |
 
 Header parameters are not indexed. `time` and `voices` are required when the body contains solfa lines. For playback, `key` and `tempo` are also required.
@@ -41,12 +41,21 @@ The time signature sets the number of pulses in a measure and the accents expect
 
 ## Tempo
 
+Tempo is a numeric BPM value.
+
 ```voxalfa fragment
-[$] tempo={adagio}
 [$] tempo={100}
 ```
 
-See [Tempos](../builtins.md#tempos) for the available names.
+To change how a BPM value is displayed, use [`@tempo`](../styling.md#tempo-labels):
+
+```voxalfa fragment
+;; @tempo value={100} | display="Andante"
+
+[$] tempo={100}
+```
+
+See [Tempos](../builtins.md#tempos) for gradual tempo changes.
 
 ## Voices
 

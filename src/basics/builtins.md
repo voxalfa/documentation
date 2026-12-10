@@ -2,13 +2,13 @@
 
 > This page is reference material. You can read Header and Body first and return here when you need a specific builtin value.
 
-Builtins are predefined constants written without quotes. Each builtin belongs to a specific parameter or metadata field.
+Builtins are predefined constants written without quotes. Each builtin belongs to a specific parameter or metadata field. Tempos are an exception: they are numbers, and their labels use the [`@tempo` directive](./styling.md#tempo-labels).
 
 Most builtins can target a specific note. Indexing is the syntax used for this: write a value as `value:index`, where the index selects the note's position on the pulse grid. This applies to `key`, `tempo`, `dynamics`, `touches`, `jump`, `mark`, and `barline`; see the [indexing system](./body/indexing.md) for how to choose a note.
 
 ```voxalfa fragment
 [$] key={C, G:4}
-[$] tempo={adagio, 120:4}
+[$] tempo={96, 120:4}
 ```
 
 ### Keys
@@ -46,22 +46,15 @@ Keys can change inside a section by giving an index:
 
 ### Tempos
 
-Tempos control playback speed. A tempo can be a named static tempo, an explicit BPM number, or a gradual change.
-
-#### Static tempos
-
-- `grave`: very slow, 40 BPM.
-- `largo`: broad, 50 BPM.
-- `adagio`: slow, 70 BPM.
-- `andante`: walking pace, 90 BPM.
-- `moderato`: moderate, 110 BPM.
-- `allegro`: fast, 130 BPM.
-- `vivace`: lively, 160 BPM.
-- `presto`: very fast, 180 BPM.
-- Any integer: an explicit BPM value, for example `96`.
+Tempos control playback speed. A tempo is either an explicit BPM number or a gradual change. Static tempos are numbers; the [`@tempo` directive](../styling.md#tempo-labels) only changes how a BPM value is displayed.
 
 ```voxalfa fragment
-[$] tempo={adagio}
+[$] tempo={96}
+```
+
+```voxalfa fragment
+;; @tempo value={96} | display="Moderato"
+
 [$] tempo={96}
 ```
 
@@ -86,7 +79,7 @@ Tempos control playback speed. A tempo can be a named static tempo, an explicit 
 Static tempos and BPM values also accept an index to start at a specific note:
 
 ```voxalfa fragment
-[$] tempo={adagio, 96:2, allegro:4}
+[$] tempo={96, 120:2, 130:4}
 ```
 
 ### Voices

@@ -21,12 +21,12 @@ Some parameters are indexed: they accept an [index](./indexing.md) and are place
 | `dynamics` | dynamic list            | yes       | [Dynamic levels and changes](../builtins.md#dynamics) (sub-section only).  |
 
 ```voxalfa fragment
-[$] key={G} | time={3,4} | tempo={allegro} | label="Verse"
+[$] key={G} | time={3,4} | tempo={130} | label="Verse"
 ```
 
 ## Tempo changes
 
-`tempo` accepts the same static values as the header, plus `rit`, `rall`, and `accel` for gradual changes:
+`tempo` accepts numeric BPM values, plus `rit`, `rall`, and `accel` for gradual changes:
 
 ```voxalfa fragment
 [$] tempo={96, 120:2}
@@ -34,7 +34,7 @@ Some parameters are indexed: they accept an [index](./indexing.md) and are place
 [$] tempo={accel}
 ```
 
-Static tempos can start at a specific note. `rit`, `rall`, and `accel` interpolate over their [range](./indexing.md#ranges); without an explicit range they span the whole section.
+Static tempos can start at a specific note. `rit`, `rall`, and `accel` interpolate over their [range](./indexing.md#ranges); without an explicit range they span the whole section. Use [`@tempo`](../styling.md#tempo-labels) to change how a BPM value is displayed.
 
 ## Navigation
 

@@ -60,7 +60,7 @@ Use `value:index` for a single note or `value:start..end` for a range:
 
 ```voxalfa fragment
 [$] key={C, G:4}
-[$] tempo={adagio, 120:4}
+[$] tempo={96, 120:4}
 [$] dynamics={p, cresc:2..5, f:5}
 [$] touches={fermata:6}
 ```
@@ -132,7 +132,7 @@ The first section counts to `3`, so `4` and `5` point to the first and second no
 --
 
 ;    0  1  2  3
-[$] tempo={adagio:0}
+[$] tempo={96:0}
 
 [S] |s :l !t :d+1 ||
 ```

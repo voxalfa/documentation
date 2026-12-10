@@ -30,6 +30,4 @@ The optional `version` directive declares which compiler version the file target
 ;; @version 0.1.0-alpha
 ```
 
-It is validated when present. A file written for an incompatible version produces a diagnostic.
-
-Page, style, and header layout directives are covered in [Styling](./styling.md).
+Page and style directives are covered in [Styling](./styling.md).
