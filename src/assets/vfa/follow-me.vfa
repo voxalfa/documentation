@@ -1,4 +1,4 @@
-;; @version 0.1.0-alpha.3
+;; @version 0.1.0-beta
 
 [#] title="Follow me"
 [#] author="Daniel Batchellor"
@@ -7,11 +7,13 @@
 [#] language="en"
 [#] tags={"example","practice"}
 
-[$] key={G} | time={4,4} | tempo={adagio} | voices={S,A}
+[$] key={G} | time={4,4} | tempo={70} | voices={S,A}
 
 ;; @style name="title-text" | margin-bottom={20}
-;; @style name="note-text" | font-size={16}
-;; @style name="lyrics-text" | font-size={14} | color="#333333"
+;; @style name="author-text" | font-size={14}
+;; @style name="note-text" | font-size={14.0}
+;; @style name="lyrics-text" | font-size={13.5}
+;; @system pulse-padding={10}
 
 ---
 
