@@ -1,6 +1,6 @@
-# Advanced lyric alignment
+# Lyric alignment
 
-The basic lyric rules cover one token per note. This page covers tokens that span several notes, voices with different pulse divisions, grouping, and special formatting.
+The basic lyric rules cover one token per note. This page covers lyrics that span several notes, voices with different pulse divisions, grouping, and special formatting.
 
 ## Explicit spans
 
@@ -8,36 +8,26 @@ The span modifier `@N` makes one lyric token cover `N` notes:
 
 ```voxalfa fragment
 [S] |m :- .m |s : .s ||
-[1] June,@2 now ground,@2 The
+[1] June,@2 now ground, ~ The
 ```
 
-- `June,@2` covers the `m` and its prolongation (`-`).
-- `ground,@2` covers the `s` and the empty half of `: .s`.
+`June,@2` covers the `m` and its prolongation (`-`).
 
-A trailing empty note counts too:
+The span modifier must be placed after backticks if the lyric token ends with one.
 
 ```voxalfa fragment
-[S] |m : ||
-[1] sound@2
+[s] |d :r :- ||
+[1] do `re`@2
 ```
 
-The compiler does **not** infer spans from spacing. If you omit `@N`, later tokens shift left and the text is no longer aligned. Add spans explicitly when a token covers:
+It can also be used with placeholders:
 
-- a note plus a prolongation,
-- a note plus an empty note,
-- a slurred group,
-- any other group of notes.
-
-## Slurs and spans
-
-A slurred group uses backticks in the solfa line. Underline the matching lyric token and give it the same span:
-
-```voxalfa fragment
-[S] |`s .d+1` :t .r+1 ||
-[1] `notes`@2 of the
+```voxalfa fragement
+[S] | : : ||
+[1] ~@3
 ```
 
-The span comes after the closing backtick: `` `notes`@2 ``, not `` `notes@2` ``.
+The compiler does **not** infer spans from spacing. If you omit `@N`, later tokens shift left and the text is no longer aligned. Add spans explicitly when a lyric covers multiple notes.
 
 ## Unaligned voices
 
@@ -61,44 +51,6 @@ Parentheses group multiple words under a single note:
 ```
 
 Operators may be used inside a group.
-
-## Underlining and slurs
-
-Backticks underline the text that corresponds to a slur. Surround a range to underline it:
-
-```voxalfa fragment
-[S] |`d :r !m :f` ||
-[1] `do re mi fa`
-```
-
-If the slurred group spans multiple notes and has a single lyric token, put the span outside the backticks:
-
-```voxalfa fragment
-[S] |`s .d+1` :t .r+1 ||
-[1] `notes`@2 of the
-```
-
-## Special characters
-
-Some characters have a syntactic meaning in lyrics. Use the corresponding escape when they must appear as text:
-
-| Escape | Character |
-| ------ | --------- |
-| `&bls` | `\`       |
-| `&tld` | `~`       |
-| `&btk` | `` ` ``   |
-| `&lpr` | `(`       |
-| `&rpr` | `)`       |
-| `&atr` | `@`       |
-| `&amp` | `&`       |
-| `&scl` | `;`       |
-
-```voxalfa fragment
-[S] |d :r !m :f ||
-[1] do re&amp mi fa
-```
-
-Special characters are written as separate tokens. They do not consume an extra note. Keep an operator around them: `&scl The` and `&scl @@`, not `&sclThe` or `&scl@@`.
 
 ## Formatting
 
