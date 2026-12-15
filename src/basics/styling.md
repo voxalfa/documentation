@@ -47,17 +47,21 @@ Only vertical values affect page flow. Between the header and the first system, 
 
 `@system` controls system spacing and the pulse grid.
 
-| Option           | Description                                    |
-| ---------------- | ---------------------------------------------- |
-| `margin`         | Space outside the system.                      |
-| `padding`        | Space inside the system.                       |
-| `pulse-padding`  | Extra space reserved at the end of each pulse. |
-| `marker-gap`     | Spacing between markers.                       |
-| `barline-stroke` | Barline and accent thickness.                  |
-| `brace-stroke`   | Brace thickness.                               |
+| Option           | Description                                                       |
+| ---------------- | ----------------------------------------------------------------- |
+| `margin`         | Space outside the system.                                         |
+| `padding`        | Space inside the system.                                          |
+| `pulse-padding`  | Extra space reserved at the end of each pulse.                    |
+| `marker-gap`     | Spacing between markers.                                          |
+| `barline-stroke` | Barline and accent thickness.                                     |
+| `brace-stroke`   | Brace thickness.                                                  |
+| `pickup`         | Pickup layout: `"offset"` or `"stretch"`. (Default: strech)       |
+| `layout`         | Barline layout: `"classic"` or `"simplified"`. (Default: classic) |
 
 ```voxalfa fragment
 ;; @system margin-bottom={10} | pulse-padding={3} | marker-gap={4}
+;; @system pickup="stretch"
+;; @system layout="simplified"
 ```
 
 Margins and padding accept the same side modifiers as `@header`. Between systems, the previous system's bottom margin is added to the next system's top margin.
@@ -73,29 +77,31 @@ Use `@style` to change font, color, and spacing. Every style needs a `name`.
 
 ### Built-in styles
 
-| Name            | Target                                |
-| --------------- | ------------------------------------- |
-| `title-text`    | Score title.                          |
-| `author-text`   | Author line.                          |
-| `composer-text` | Composer line.                        |
-| `header-text`   | Generic custom header text.           |
-| `header-row`    | Default header row spacing.           |
-| `key-text`      | Key signature text.                   |
-| `time-text`     | Time signature text.                  |
-| `meter-text`    | Meter text.                           |
-| `note-text`     | Solfa note text.                      |
-| `octave-text`   | Octave numbers.                       |
-| `lyrics-text`   | Lyrics.                               |
-| `divider-text`  | Dividers and barlines.                |
-| `footer-text`   | Footer page number.                   |
-| `key-label`     | Key label.                            |
-| `time-label`    | Time label.                           |
-| `tempo-label`   | Custom tempo display label.           |
-| `bpm-label`     | Numeric tempo mark, such as `M. 120`. |
-| `jump-label`    | Jump label.                           |
-| `mark-label`    | Mark label.                           |
-| `dynamic-label` | Dynamic label.                        |
-| `volta-label`   | Volta label.                          |
+| Name                 | Target                                |
+| -------------------- | ------------------------------------- |
+| `title-text`         | Score title.                          |
+| `author-text`        | Author line.                          |
+| `composer-text`      | Composer line.                        |
+| `header-text`        | Generic custom header text.           |
+| `header-row`         | Default header row spacing.           |
+| `key-text`           | Key signature text.                   |
+| `time-text`          | Time signature text.                  |
+| `meter-text`         | Meter text.                           |
+| `note-text`          | Solfa note text.                      |
+| `octave-text`        | Octave numbers.                       |
+| `bridge-text`        | Bridge tones at key changes.          |
+| `bridge-octave-text` | Bridge tone octave numbers.           |
+| `lyrics-text`        | Lyrics.                               |
+| `divider-text`       | Dividers and barlines.                |
+| `footer-text`        | Footer page number.                   |
+| `key-label`          | Key label.                            |
+| `time-label`         | Time label.                           |
+| `tempo-label`        | Custom tempo display label.           |
+| `bpm-label`          | Numeric tempo mark, such as `M. 120`. |
+| `jump-label`         | Jump label.                           |
+| `mark-label`         | Mark label.                           |
+| `dynamic-label`      | Dynamic label.                        |
+| `volta-label`        | Volta label.                          |
 
 Custom names can be used in header rows. See [Advanced styling](#advanced-styling).
 
@@ -138,24 +144,24 @@ A style only changes the properties you list. Reusing a name replaces the earlie
 
 ## Tempo labels
 
-`@tempo` sets the display label for a numeric BPM value. `tempo` parameters always use numbers; this directive only changes the displayed text and its style.
+`@tempo` sets the display label for tempo markers in systems. Use a custom header row to format the tempo for the header.
 
 ```voxalfa fragment
-;; @tempo value={70} | display="Adagio"
-;; @tempo value={130} | display="Allegro" | style="tempo-label"
+;; @tempo value={70} | text="Adagio"
+;; @tempo value={130} | text="Allegro" | style="tempo-label"
 ```
 
-| Option    | Type   | Description                                        |
-| --------- | ------ | -------------------------------------------------- |
-| `value`   | number | BPM value to label. Required.                      |
-| `display` | string | Text shown for this BPM. Required.                 |
-| `style`   | string | Optional style name for the displayed tempo label. |
+| Option  | Type   | Description                                        |
+| ------- | ------ | -------------------------------------------------- |
+| `value` | number | BPM value to label. Required.                      |
+| `text`  | string | Text shown for this BPM. Required.                 |
+| `style` | string | Optional style name for the displayed tempo label. |
 
 ```voxalfa fragment
 [$] key={C} | time={4,4} | tempo={70} | voices={S}
 ```
 
-Without a label, the score shows `M. <bpm>.`.
+Without a label, system tempo markers show `M. <bpm>.`.
 
 ## Key prefix
 
@@ -165,10 +171,11 @@ Without a label, the score shows `M. <bpm>.`.
 ;; @key prefix="Do:" label-style="custom-key-label"
 ```
 
-| Option        | Type   | Description                                 |
-| ------------- | ------ | ------------------------------------------- |
-| `prefix`      | string | Custom prefix for key overrides             |
-| `label-style` | string | Optional style name for the override label. |
+| Option        | Type    | Description                                                    |
+| ------------- | ------- | -------------------------------------------------------------- |
+| `prefix`      | string  | Custom prefix for key overrides                                |
+| `label-style` | string  | Optional style name for the override label.                    |
+| `bridge-tone` | boolean | Show previous-key note names at key changes. (Default: `true`) |
 
 ## Advanced styling
 
@@ -177,7 +184,7 @@ Without a label, the score shows `M. <bpm>.`.
 ```voxalfa fragment
 ;; @header-row center="{{title}}" | center-style="title-text"
 ;; @header-row left="Author: {{author}}" | left-style="author-text" | right="{{composer}}" | right-style="composer-text"
-;; @header-row left={"{{key}}", "{{time}}", "{{bpm}}"} | left-style={"key-text", "time-text", "bpm-label"}
+;; @header-row left={"{{key}}", "{{time}}", "{{tempo}}"} | left-style={"key-text", "time-text", "bpm-label"}
 ```
 
 Each row has optional `left`, `center`, and `right` cells.
@@ -185,9 +192,15 @@ Each row has optional `left`, `center`, and `right` cells.
 | Field                                                                         | Description       |
 | ----------------------------------------------------------------------------- | ----------------- |
 | `title`, `author`, `composer`, `arranger`, `description`, `meter`, `language` | Score metadata.   |
-| `key`, `time`, `bpm`, `tempo`,                                                | Score parameters. |
+| `key`, `time`, `tempo`,                                                       | Score parameters. |
 
 A cell contains one template or a list of templates. Use `{{field}}` to insert a field; single braces are normal text.
+
+List fields (`author`, `composer`, and `arranger`) accept an optional index using `:<index>`. Indices start at `0`, and an out-of-range index renders nothing. Without an index, all values are joined with a comma.
+
+```voxalfa fragment
+;; @header-row left="{{author:0}}" | right="{{composer:1}}"
+```
 
 `left-style`, `center-style`, and `right-style` choose styles per template. If there are more templates than styles, the remaining templates use `header-text`.
 

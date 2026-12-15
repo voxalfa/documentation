@@ -31,10 +31,10 @@ See [Sections](./body/sections.md) to learn more.
 Parameters at the start of a section use the `[$]` marker and can override the header:
 
 ```voxalfa fragment
-[$] key={G} | time={3,4} | tempo={110} | label="Verse" | mark={S}
+[$] key={G} | time={3,4} | tempo={110} | mark={S}
 ```
 
-`key`, `tempo`, `jump`, `mark`, `touches`, `barline`, and `dynamics` are indexable and can target a specific note with an [index](./body/indexing.md).
+`key`, `bridge`, `tempo`, `jump`, `mark`, `touches`, `barline`, and `dynamics` are indexable and can target a specific note with an [index](./body/indexing.md).
 
 See [Body Parameters](./body/parameters.md) for the complete list.
 

@@ -2,7 +2,7 @@
 
 Music often needs directions attached to individual notes: a crescendo starting here, a fermata on one note, a key or tempo change later, or a jump after a particular note.
 
-Voxalfa uses a simple indexing system to place these values. To choose the note where a value applies, give it an index. The values that accept indices are `key`, `tempo`, `jump`, `mark`, `touches`, `barline`, and `dynamics`.
+Voxalfa uses a simple indexing system to place these values. To choose the note where a value applies, give it an index. The values that accept indices are `key`, `bridge`, `tempo`, `jump`, `mark`, `touches`, `barline`, and `dynamics`.
 
 ## How indices work
 
@@ -82,6 +82,7 @@ When no index is written, the parameter uses its default position:
 | Parameter       | Default position |
 | --------------- | ---------------- |
 | `key`           | start of section |
+| `bridge`        | start of sub-section |
 | `tempo` static  | start of section |
 | `tempo` gradual | whole section    |
 | `dynamics`      | first note       |
@@ -91,7 +92,7 @@ When no index is written, the parameter uses its default position:
 | `jump`          | end of section   |
 | `barline`       | start of section |
 
-`label`, `time`, `ending`, and `repeat` are not indexed values.
+`time`, `ending`, and `repeat` are not indexed values.
 
 ## Ranges
 

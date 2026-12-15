@@ -53,7 +53,7 @@ Tempos control playback speed. A tempo is either an explicit BPM number or a gra
 ```
 
 ```voxalfa fragment
-;; @tempo value={96} | display="Moderato"
+;; @tempo value={96} | text="Moderato"
 
 [$] tempo={96}
 ```

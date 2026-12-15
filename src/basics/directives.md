@@ -1,6 +1,6 @@
 # Directives
 
-Directives provide compiler and rendering context. They use the `;; @` prefix and are placed in the header:
+Directives provide compiler and rendering context. They use the `;; @` prefix and are placed in the header. `@label` is the exception: it is placed inside a section and attaches text to a note.
 
 ```voxalfa fragment
 ;; @version 0.1.0-alpha
@@ -31,3 +31,5 @@ The optional `version` directive declares which compiler version the file target
 ```
 
 Page and style directives are covered in [Styling](./styling.md).
+
+Section-level labels are covered in [Body Parameters](./body/parameters.md#labels).

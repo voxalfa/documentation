@@ -50,7 +50,7 @@ Tempo is a numeric BPM value.
 To change how a BPM value is displayed, use [`@tempo`](../styling.md#tempo-labels):
 
 ```voxalfa fragment
-;; @tempo value={100} | display="Andante"
+;; @tempo value={100} | text="Andante"
 
 [$] tempo={100}
 ```

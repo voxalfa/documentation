@@ -8,11 +8,11 @@ Some parameters are indexed: they accept an [index](./indexing.md) and are place
 
 | Parameter  | Type                    | Indexable | Description                                                                  |
 | ---------- | ----------------------- | --------- | ---------------------------------------------------------------------------- |
-| `label`    | string                  | no        | Text label for the section.                                                  |
 | `time`     | number list of length 2 | no        | Time signature from this section onward.                                     |
 | `tempo`    | extended tempo list     | yes       | [Tempo](../builtins.md#tempos) from this section onward.                   |
 | `ending`   | number                  | no        | Ending (volta) number.                                                       |
 | `key`      | key list                | yes       | [Key signatures](../builtins.md#keys) from this section onward.            |
+| `bridge`   | key list                | yes       | Key change at a note; a following identical key change is ignored.         |
 | `jump`     | jump list               | yes       | [Jump](../builtins.md#jumps) instruction such as `DS` or `DC`.             |
 | `mark`     | mark list               | yes       | [Mark](../builtins.md#marks) such as segno, coda, fine, or to-coda.        |
 | `touches`  | touch list              | yes       | [Articulations](../builtins.md#touches) attached to notes.                 |
@@ -21,7 +21,7 @@ Some parameters are indexed: they accept an [index](./indexing.md) and are place
 | `dynamics` | dynamic list            | yes       | [Dynamic levels and changes](../builtins.md#dynamics) (sub-section only).  |
 
 ```voxalfa fragment
-[$] key={G} | time={3,4} | tempo={130} | label="Verse"
+[$] key={G} | time={3,4} | tempo={130}
 ```
 
 ## Tempo changes
