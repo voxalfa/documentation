@@ -1,6 +1,6 @@
 # Styling
 
-Styling directives use the `;; @` syntax described in [Directives](./directives.md). They are written in the header.
+Styling directives use the `;; @` syntax described in [Directives](./directives.md).
 
 ```voxalfa fragment
 ;; @page width={200} | height={1000}
@@ -8,9 +8,19 @@ Styling directives use the `;; @` syntax described in [Directives](./directives.
 ;; @style name="lyrics-text" | font-style="italic"
 ```
 
+All measurements are in pixels.
+
+A score is built from five main parts:
+
+- **Page**: holds the layout across all pages.
+- **Header**: appears at the top of the first page.
+- **Systems**: flow across the pages.
+- **Extra rows**: appear after the last system.
+- **Footer**: sits in the bottom margin.
+
 ## Page
 
-`@page` sets the page size and margins. Width and height are SVG user units.
+`@page` sets the page size and margins.
 
 | Option                                                       | Description                     |
 | ------------------------------------------------------------ | ------------------------------- |
@@ -26,7 +36,7 @@ Styling directives use the `;; @` syntax described in [Directives](./directives.
 
 Without `@page`, the page is A4 with a `56.7` margin. `@page` replaces those defaults: omitted width and height fall back to A4, and omitted margins become `0`. Only the last `@page` is used.
 
-## Header spacing
+## Header
 
 `@header` controls the space around the header.
 
@@ -41,7 +51,7 @@ Both accept side modifiers: `-top`, `-right`, `-bottom`, `-left`, `-x`, and `-y`
 ;; @header margin-top={0} | margin-bottom={20}
 ```
 
-Only vertical values affect page flow. Between the header and the first system, the header's bottom margin is added to the system's top margin.
+Only vertical values affect page flow. Between the header and the first system, the header's bottom margin is added to the system's top margin. Custom header rows are covered under [Rows](#rows).
 
 ## System
 
@@ -65,6 +75,26 @@ Only vertical values affect page flow. Between the header and the first system, 
 ```
 
 Margins and padding accept the same side modifiers as `@header`. Between systems, the previous system's bottom margin is added to the next system's top margin.
+
+## Extra
+
+Extra rows are placed after the last system, before the footer. Add them with `@extra-row`. See [Extra rows](#extra-rows) for fields, styles, and pagination.
+
+## Footer
+
+`@footer` controls the footer box.
+
+| Option    | Description                                  |
+| --------- | -------------------------------------------- |
+| `margin`  | Space outside the footer.                    |
+| `padding` | Space inside the footer.                     |
+| `center`  | Centers rows vertically. Defaults to `true`. |
+
+```voxalfa fragment
+;; @footer margin-top={8} | padding={4} | center={true}
+```
+
+The footer height is the page bottom margin. Footer rows are covered under [Footer rows](#footer-rows).
 
 ## Text styles
 
@@ -103,7 +133,7 @@ Use `@style` to change font, color, and spacing. Every style needs a `name`.
 | `dynamic-label`      | Dynamic label.                        |
 | `volta-label`        | Volta label.                          |
 
-Custom names can be used in header rows. See [Advanced styling](#advanced-styling).
+Custom names can be used in rows. See [Advanced styling](#advanced-styling).
 
 ### Style properties
 
@@ -142,7 +172,24 @@ Margin and padding accept side modifiers.
 
 A style only changes the properties you list. Reusing a name replaces the earlier declaration.
 
-## Tempo labels
+## Marker
+
+### Labels
+
+`@label` attaches arbitrary text to a note. It can appear anywhere in a section and does not affect playback.
+
+```voxalfa fragment
+;; @label text="Fin." | index={2} | align="end" | style="mark-label"
+```
+
+| Option  | Type   | Description                                            |
+| ------- | ------ | ------------------------------------------------------ |
+| `text`  | string | Label text. Required.                                  |
+| `index` | number | Note index in the section. Required.                   |
+| `align` | string | `"start"`, `"center"`, or `"end"` relative to the note. Defaults to `"start"`. |
+| `style` | string | Optional style name. Defaults to `mark-label`.         |
+
+### Tempo labels
 
 `@tempo` sets the display label for tempo markers in systems. Use a custom header row to format the tempo for the header.
 
@@ -163,7 +210,7 @@ A style only changes the properties you list. Reusing a name replaces the earlie
 
 Without a label, system tempo markers show `M. <bpm>.`.
 
-## Key prefix
+### Key prefix
 
 `@key` is used to customize the display of key overrides. By default, the prefix is choosen according to the `language` metadata which defaults to english if not defined.
 
@@ -179,22 +226,22 @@ Without a label, system tempo markers show `M. <bpm>.`.
 
 ## Advanced styling
 
-`@header-row` replaces the default header layout with custom rows.
+### Rows
 
-```voxalfa fragment
-;; @header-row center="{{title}}" | center-style="title-text"
-;; @header-row left="Author: {{author}}" | left-style="author-text" | right="{{composer}}" | right-style="composer-text"
-;; @header-row left={"{{key}}", "{{time}}", "{{tempo}}"} | left-style={"key-text", "time-text", "bpm-label"}
-```
+Header, extra, and footer rows share the same properties.
 
-Each row has optional `left`, `center`, and `right` cells.
+| Option                                      | Description                                                        |
+| ------------------------------------------- | ------------------------------------------------------------------ |
+| `left`, `center`, `right`                   | Row cells. Each cell contains one template or a list of templates. |
+| `left-style`, `center-style`, `right-style` | Styles for the templates in the matching cell.                     |
+| `style`                                     | Style controlling the row's own spacing.                           |
+
+A cell contains one template or a list of templates. Use `{{field}}` to insert a field; single braces are normal text.
 
 | Field                                                                         | Description       |
 | ----------------------------------------------------------------------------- | ----------------- |
 | `title`, `author`, `composer`, `arranger`, `description`, `meter`, `language` | Score metadata.   |
 | `key`, `time`, `tempo`,                                                       | Score parameters. |
-
-A cell contains one template or a list of templates. Use `{{field}}` to insert a field; single braces are normal text.
 
 List fields (`author`, `composer`, and `arranger`) accept an optional index using `:<index>`. Indices start at `0`, and an out-of-range index renders nothing. Without an index, all values are joined with a comma.
 
@@ -211,26 +258,34 @@ A row can also use `style`, which controls only the row's spacing:
 ;; @header-row left="{{author}}" | right="{{composer}}" | style="row-gap"
 ```
 
-Rows render in declaration order. Each row shares the printable width between non-empty cells, and text wraps when needed. Any `@header-row` replaces the default layout.
+Rows render in declaration order. Each row shares the printable width between non-empty cells, and text wraps when needed.
 
-## Footer
+### Header rows
 
-`@footer` controls the footer box.
-
-| Option    | Description                                  |
-| --------- | -------------------------------------------- |
-| `margin`  | Space outside the footer.                    |
-| `padding` | Space inside the footer.                     |
-| `center`  | Centers rows vertically. Defaults to `true`. |
+`@header-row` replaces the default header layout with custom rows.
 
 ```voxalfa fragment
-;; @footer margin-top={8} | padding={4} | center={true}
+;; @header-row center="{{title}}" | center-style="title-text"
+;; @header-row left="Author: {{author}}" | left-style="author-text" | right="{{composer}}" | right-style="composer-text"
+;; @header-row left={"{{key}}", "{{time}}", "{{tempo}}"} | left-style={"key-text", "time-text", "bpm-label"}
 ```
 
-The footer height is the page bottom margin. `@footer-row` works like `@header-row`, plus `{{page}}`:
+Any `@header-row` replaces the default layout.
+
+### Extra rows
+
+`@extra-row` adds a row after the last system. If a row does not fit on the current page, it moves to the next page.
+
+```voxalfa fragment
+;; @extra-row left="Extra text"
+```
+
+### Footer rows
+
+`@footer-row` works like the other rows, plus `{{page}}`.
 
 ```voxalfa fragment
 ;; @footer-row center="Page {{page}}" | center-style="footer-text"
 ```
 
-Without `@footer-row`, Voxalfa shows the page number only when the score has more than one page. Declaring any footer row replaces that default and renders on every page.
+Without `@footer-row`, the page number is shown only when the score has more than one page. Declaring any footer row replaces that default and renders on every page.

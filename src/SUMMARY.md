@@ -18,7 +18,7 @@
   - [Sections](./basics/body/sections.md)
   - [Solfa](./basics/body/solfa.md)
   - [Lyrics](./basics/body/lyrics.md)
-  - [Advanced lyric alignment](./basics/body/lyrics-alignment.md)
+  - [Lyric alignment](./basics/body/lyrics-alignment.md)
   - [Parameters](./basics/body/parameters.md)
   - [Indexing system](./basics/body/indexing.md)
 - [Builtins](./basics/builtins.md)

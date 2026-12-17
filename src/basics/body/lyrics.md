@@ -128,8 +128,6 @@ If a declared voice is silent in a section, still write its line with rests and 
 Use `[*]` instead of a verse number to declare one line that belongs to a refrain:
 
 ```voxalfa
-;; @version 0.1.0-alpha
-
 [#] verses={2}
 
 [$] key={C} | time={4,4} | voices={S}

@@ -1,35 +1,28 @@
 # Directives
 
-Directives provide compiler and rendering context. They use the `;; @` prefix and are placed in the header. `@label` is the exception: it is placed inside a section and attaches text to a note.
+Directives are special comments that give extra instructions to the compiler, letting you control styling, layout, and other output settings.
 
 ```voxalfa fragment
-;; @version 0.1.0-alpha
+;; @file toolchain="0.1.0-alpha"
 
 ;; @page width={200} | height={1000}
 ;; @style name="lyrics-text" | font-size={10} | font-style="italic"
 ```
 
-A directive starts with `;; @`, followed by its name and a value:
+A directive has a name followed by one or more assignments separated by `|`, similarly to metadata and parameter assignments.
 
 ```text
-;; @name value
+;; @name key=value | key=value
 ```
 
-Two value forms are supported:
+## File
 
-- **Assignments** for styling directives, with one or more `key=value` pairs separated by `|`.
-- **A single value** for directives such as `version`.
-
-Values use the same [data types](./data-types.md) as metadata and parameters: strings are quoted, numbers are written in braces, and builtins are unquoted.
-
-## Version
-
-The optional `version` directive declares which compiler version the file targets:
+The `@file` directive locks a file to a specific toolchain version. This makes the output reproducible so the file keeps producing the same result even when newer versions are released.
 
 ```voxalfa fragment
-;; @version 0.1.0-alpha
+;; @file toolchain="0.1.0-alpha"
 ```
 
 Page and style directives are covered in [Styling](./styling.md).
 
-Section-level labels are covered in [Body Parameters](./body/parameters.md#labels).
+Marker directives are covered under [Marker](./styling.md#marker).

@@ -37,7 +37,7 @@ Ordinary comments start with `;` and run to the end of the line:
 Language directives start with `;; @` and are documented in [Directives](./directives.md):
 
 ```voxalfa fragment
-;; @version 0.1.0-alpha
+;; @file toolchain="0.1.0-alpha"
 ```
 
 ## Header and body
@@ -45,8 +45,6 @@ Language directives start with `;; @` and are documented in [Directives](./direc
 A Voxalfa file has two parts separated by `---`:
 
 ```voxalfa
-;; @version 0.1.0-alpha
-
 [#] title="Hello, Voxalfa"
 [#] verses={1}
 

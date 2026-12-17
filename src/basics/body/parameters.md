@@ -6,19 +6,19 @@ Key, time signature, and tempo overrides remain in effect from that section onwa
 
 Some parameters are indexed: they accept an [index](./indexing.md) and are placed at a note.
 
-| Parameter  | Type                    | Indexable | Description                                                                  |
-| ---------- | ----------------------- | --------- | ---------------------------------------------------------------------------- |
-| `time`     | number list of length 2 | no        | Time signature from this section onward.                                     |
-| `tempo`    | extended tempo list     | yes       | [Tempo](../builtins.md#tempos) from this section onward.                   |
-| `ending`   | number                  | no        | Ending (volta) number.                                                       |
-| `key`      | key list                | yes       | [Key signatures](../builtins.md#keys) from this section onward.            |
-| `bridge`   | key list                | yes       | Key change at a note; a following identical key change is ignored.         |
-| `jump`     | jump list               | yes       | [Jump](../builtins.md#jumps) instruction such as `DS` or `DC`.             |
-| `mark`     | mark list               | yes       | [Mark](../builtins.md#marks) such as segno, coda, fine, or to-coda.        |
-| `touches`  | touch list              | yes       | [Articulations](../builtins.md#touches) attached to notes.                 |
-| `barline`  | barline list            | yes       | [Barline](../builtins.md#barlines) such as a major double barline.           |
-| `repeat`   | number                  | no        | Number of times the jump is taken.                                           |
-| `dynamics` | dynamic list            | yes       | [Dynamic levels and changes](../builtins.md#dynamics) (sub-section only).  |
+| Parameter  | Type                    | Indexable | Description                                                               |
+| ---------- | ----------------------- | --------- | ------------------------------------------------------------------------- |
+| `time`     | number list of length 2 | no        | Time signature from this section onward.                                  |
+| `tempo`    | extended tempo list     | yes       | [Tempo](../builtins.md#tempos) from this section onward.                  |
+| `ending`   | number                  | no        | Ending (volta) number.                                                    |
+| `key`      | key list                | yes       | [Key signatures](../builtins.md#keys) from this section onward.           |
+| `bridge`   | key list                | yes       | Key change at a note; a following identical key change is ignored.        |
+| `jump`     | jump list               | yes       | [Jump](../builtins.md#jumps) instruction such as `DS` or `DC`.            |
+| `mark`     | mark list               | yes       | [Mark](../builtins.md#marks) such as segno, coda, fine, or to-coda.       |
+| `touches`  | touch list              | yes       | [Articulations](../builtins.md#touches) attached to notes.                |
+| `barline`  | barline list            | yes       | [Barline](../builtins.md#barlines) such as a major double barline.        |
+| `repeat`   | number                  | no        | Number of times the jump is taken.                                        |
+| `dynamics` | dynamic list            | yes       | [Dynamic levels and changes](../builtins.md#dynamics) (sub-section only). |
 
 ```voxalfa fragment
 [$] key={G} | time={3,4} | tempo={130}
@@ -35,6 +35,16 @@ Some parameters are indexed: they accept an [index](./indexing.md) and are place
 ```
 
 Static tempos can start at a specific note. `rit`, `rall`, and `accel` interpolate over their [range](./indexing.md#ranges); without an explicit range they span the whole section. Use [`@tempo`](../styling.md#tempo-labels) to change how a BPM value is displayed.
+
+## Bridge labels
+
+`bridge` changes the key at a note, allowing each sub-section to change at its own note when voices have different note lengths. It is especially useful when a key change cannot align to a single note in every voice.
+
+```voxalfa fragment
+[$] bridge={G:4}
+```
+
+The key label is drawn like a normal key change. A following `key` change with the same value is ignored, so the label appears only once.
 
 ## Navigation
 
