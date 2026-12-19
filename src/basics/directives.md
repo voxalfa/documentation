@@ -23,6 +23,22 @@ The `@file` directive locks a file to a specific toolchain version. This makes t
 ;; @file toolchain="0.1.0-alpha"
 ```
 
+## MIDI
+
+The `@midi` directive configures articulation playback and dynamic velocities in MIDI output.
+
+```voxalfa fragment
+;; @midi staccato={0.5} | fermata={0} | marcato={20}
+;; @midi ppp={16} | pp={32} | p={48} | mp={64} | mf={80} | f={96} | ff={112} | fff={127}
+```
+
+| Option    | Description                                                                 |
+| --------- | --------------------------------------------------------------------------- |
+| `staccato` | Staccato note length as a ratio of the note duration. (Default: `0.5`) |
+| `fermata` | Extra duration added to a fermata note as a ratio of its duration. (Default: `0`) |
+| `marcato` | Velocity added to marcato notes, clamped to `127`. (Default: `20`) |
+| `ppp`, `pp`, `p`, `mp`, `mf`, `f`, `ff`, `fff` | MIDI velocities for dynamics. (Defaults: `16`, `32`, `48`, `64`, `80`, `96`, `112`, `127`) |
+
 Page and style directives are covered in [Styling](./styling.md).
 
 Marker directives are covered under [Marker](./styling.md#marker).

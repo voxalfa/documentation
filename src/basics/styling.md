@@ -243,10 +243,10 @@ A cell contains one template or a list of templates. Use `{{field}}` to insert a
 | `title`, `author`, `composer`, `arranger`, `description`, `meter`, `language` | Score metadata.   |
 | `key`, `time`, `tempo`,                                                       | Score parameters. |
 
-List fields (`author`, `composer`, and `arranger`) accept an optional index using `:<index>`. Indices start at `0`, and an out-of-range index renders nothing. Without an index, all values are joined with a comma.
+List fields (`author`, `composer`, and `arranger`) accept an optional index using `:<index>`. Indices start at `1`, and an out-of-range index renders nothing. Without an index, all values are joined with a comma.
 
 ```voxalfa fragment
-;; @header-row left="{{author:0}}" | right="{{composer:1}}"
+;; @header-row left="{{author:1}}" | right="{{composer:2}}"
 ```
 
 `left-style`, `center-style`, and `right-style` choose styles per template. If there are more templates than styles, the remaining templates use `header-text`.
