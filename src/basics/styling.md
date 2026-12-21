@@ -36,22 +36,28 @@ A score is built from five main parts:
 
 Without `@page`, the page is A4 with a `56.7` margin. `@page` replaces those defaults: omitted width and height fall back to A4, and omitted margins become `0`. Only the last `@page` is used.
 
+## Box layout
+
+The header, footer, and extra rows all use the same box layout properties:
+
+| Option         | Description                          |
+| -------------- | ------------------------------------ |
+| `margin`       | Space outside the box.               |
+| `border`       | Border around the box.               |
+| `border-color` | Border color. Defaults to `#000000`. |
+| `padding`      | Space inside the box.                |
+
+Use side modifiers `-top`, `-right`, `-bottom`, `-left`, `-x`, and `-y` with `margin`, `border`, and `padding`. Set them directly on `@header` and `@footer`, or through a row's `style`.
+
 ## Header
 
-`@header` controls the space around the header.
-
-| Option    | Description               |
-| --------- | ------------------------- |
-| `margin`  | Space outside the header. |
-| `padding` | Space inside the header.  |
-
-Both accept side modifiers: `-top`, `-right`, `-bottom`, `-left`, `-x`, and `-y`.
+`@header` controls the space around the header using the [box layout properties](#box-layout).
 
 ```voxalfa fragment
-;; @header margin-top={0} | margin-bottom={20}
+;; @header margin-top={0} | margin-bottom={20} | border-bottom={1} | border-color="#333333"
 ```
 
-Only vertical values affect page flow. Between the header and the first system, the header's bottom margin is added to the system's top margin. Custom header rows are covered under [Rows](#rows).
+Vertical values add space above and below the header; horizontal values change its width. Custom header rows are covered under [Rows](#rows).
 
 ## System
 
@@ -74,27 +80,25 @@ Only vertical values affect page flow. Between the header and the first system, 
 ;; @system layout="simplified"
 ```
 
-Margins and padding accept the same side modifiers as `@header`. Between systems, the previous system's bottom margin is added to the next system's top margin.
+`margin` and `padding` accept side modifiers. Borders are not displayed for systems.
 
 ## Extra
 
-Extra rows are placed after the last system, before the footer. Add them with `@extra-row`. See [Extra rows](#extra-rows) for fields, styles, and pagination.
+Extra rows are placed after the last system, before the footer. Add them with `@extra-row`. They use the same row properties and [box layout](#box-layout) as the other rows. See [Extra rows](#extra-rows) for fields, styles, and pagination.
 
 ## Footer
 
-`@footer` controls the footer box.
+`@footer` controls the space around the footer using the [box layout properties](#box-layout).
 
-| Option    | Description                                  |
-| --------- | -------------------------------------------- |
-| `margin`  | Space outside the footer.                    |
-| `padding` | Space inside the footer.                     |
-| `center`  | Centers rows vertically. Defaults to `true`. |
+| Option   | Description                                  |
+| -------- | -------------------------------------------- |
+| `center` | Centers rows vertically. Defaults to `true`. |
 
 ```voxalfa fragment
-;; @footer margin-top={8} | padding={4} | center={true}
+;; @footer margin-top={8} | padding={4} | border-top={1} | center={true}
 ```
 
-The footer height is the page bottom margin. Footer rows are covered under [Footer rows](#footer-rows).
+Footer rows are covered under [Footer rows](#footer-rows).
 
 ## Text styles
 
@@ -112,8 +116,10 @@ Use `@style` to change font, color, and spacing. Every style needs a `name`.
 | `title-text`         | Score title.                          |
 | `author-text`        | Author line.                          |
 | `composer-text`      | Composer line.                        |
+| `arranger-text`      | Arranger line.                        |
 | `header-text`        | Generic custom header text.           |
-| `header-row`         | Default header row spacing.           |
+| `title-row`          | Title row spacing.                    |
+| `author-row`         | Author and composer row spacing.      |
 | `key-text`           | Key signature text.                   |
 | `time-text`          | Time signature text.                  |
 | `meter-text`         | Meter text.                           |
@@ -147,10 +153,8 @@ Custom names can be used in rows. See [Advanced styling](#advanced-styling).
 | `color`            | Text color.                                                                                                                                        |
 | `underline-stroke` | Underline thickness.                                                                                                                               |
 | `underline-gap`    | Space between text and underline.                                                                                                                  |
-| `margin`           | Margin on all sides.                                                                                                                               |
-| `padding`          | Padding on all sides.                                                                                                                              |
 
-Margin and padding accept side modifiers.
+Styles accept the [box layout properties](#box-layout) as well.
 
 ### Row spacing
 
@@ -182,12 +186,12 @@ A style only changes the properties you list. Reusing a name replaces the earlie
 ;; @label text="Fin." | index={2} | align="end" | style="mark-label"
 ```
 
-| Option  | Type   | Description                                            |
-| ------- | ------ | ------------------------------------------------------ |
-| `text`  | string | Label text. Required.                                  |
-| `index` | number | Note index in the section. Required.                   |
+| Option  | Type   | Description                                                                    |
+| ------- | ------ | ------------------------------------------------------------------------------ |
+| `text`  | string | Label text. Required.                                                          |
+| `index` | number | Note index in the section. Required.                                           |
 | `align` | string | `"start"`, `"center"`, or `"end"` relative to the note. Defaults to `"start"`. |
-| `style` | string | Optional style name. Defaults to `mark-label`.         |
+| `style` | string | Optional style name. Defaults to `mark-label`.                                 |
 
 ### Tempo labels
 
@@ -228,13 +232,13 @@ Without a label, system tempo markers show `M. <bpm>.`.
 
 ### Rows
 
-Header, extra, and footer rows share the same properties.
+Header, extra, and footer rows share the same properties:
 
 | Option                                      | Description                                                        |
 | ------------------------------------------- | ------------------------------------------------------------------ |
 | `left`, `center`, `right`                   | Row cells. Each cell contains one template or a list of templates. |
 | `left-style`, `center-style`, `right-style` | Styles for the templates in the matching cell.                     |
-| `style`                                     | Style controlling the row's own spacing.                           |
+| `style`                                     | Style controlling the row's spacing and border.                    |
 
 A cell contains one template or a list of templates. Use `{{field}}` to insert a field; single braces are normal text.
 
@@ -251,11 +255,11 @@ List fields (`author`, `composer`, and `arranger`) accept an optional index usin
 
 `left-style`, `center-style`, and `right-style` choose styles per template. If there are more templates than styles, the remaining templates use `header-text`.
 
-A row can also use `style`, which controls only the row's spacing:
+A row's `style` controls its margin, border, border-color, and padding:
 
 ```voxalfa fragment
-;; @style name="row-gap" | margin-top={4} | margin-bottom={10} | padding-x={12}
-;; @header-row left="{{author}}" | right="{{composer}}" | style="row-gap"
+;; @style name="row-box" | margin={4} | padding={2} | border={1} | border-bottom={2} | border-color="#333333"
+;; @header-row left="{{author}}" | right="{{composer}}" | style="row-box"
 ```
 
 Rows render in declaration order. Each row shares the printable width between non-empty cells, and text wraps when needed.
@@ -274,7 +278,7 @@ Any `@header-row` replaces the default layout.
 
 ### Extra rows
 
-`@extra-row` adds a row after the last system. If a row does not fit on the current page, it moves to the next page.
+`@extra-row` adds a row after the last system. It uses the same row properties and [box layout](#box-layout) as the other rows. If a row does not fit on the current page, it moves to the next page.
 
 ```voxalfa fragment
 ;; @extra-row left="Extra text"
