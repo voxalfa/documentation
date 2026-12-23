@@ -9,7 +9,7 @@ Metadata lines use the `[#]` marker and describe the score. They are fully typed
 | `composer`    | string or string list | Composer.                                |
 | `arranger`    | string or string list | Arranger.                                |
 | `verses`      | number                | Number of lyric verses.                  |
-| `meter`       | number list or meter  | Metrical structure, when relevant.       |
+| `meter`       | string                | Poetic meter.                            |
 | `release`     | number                | Release year.                            |
 | `language`    | string                | Language code, for example `en` or `mg`. |
 | `description` | string                | Short description.                       |
@@ -24,6 +24,7 @@ Metadata lines use the `[#]` marker and describe the score. They are fully typed
 [#] author={"Norbert Raharisoa", "Pasteur Rahajason"}
 [#] description="The national anthem of Madagascar"
 [#] verses={1}
+[#] meter="L.M"
 [#] release={1958}
 [#] language="mg"
 [#] tags={"anthem", "madagascar"}
