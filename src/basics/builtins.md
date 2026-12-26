@@ -158,7 +158,7 @@ Barlines mark structural boundaries:
 [$] barline={double:2}
 ```
 
-A barline is placed before its target note. With no index, it targets the first note of the section. An index can target any note, including notes inside a pulse.
+A barline is placed after its target note. With no index, it targets the last note of the section. An index can target any note, including notes inside a pulse.
 
 ### Touches
 

@@ -90,7 +90,7 @@ When no index is written, the parameter uses its default position:
 | `mark={S/C}`    | start of section |
 | `mark={F/TC}`   | end of section   |
 | `jump`          | end of section   |
-| `barline`       | start of section |
+| `barline`       | end of section   |
 
 `time`, `ending`, and `repeat` are not indexed values.
 
