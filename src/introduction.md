@@ -2,17 +2,19 @@
 
 Voxalfa is a declarative, data-oriented language for composing and storing [Tonic sol-fa](https://en.wikipedia.org/wiki/Tonic_sol-fa) scores in a compact, human-readable format.
 
-A Voxalfa file can currently be converted to MIDI, SVG, and PDF; MusicXML support is planned. The main way to use Voxalfa is through its [CLI](setup/installation.md), but you can also try it right now in your [browser](https://voxalfa.github.io/playground) with some limitations.
+A Voxalfa file can be converted to MIDI, SVG, PDF, and MusicXML. You can also try it right now in your [browser](https://voxalfa.github.io/playground) with some limitations.
 
 ## Key Features
 
-- **Human-Readable & Ergonomic:** Clear, uniform syntax with no whitespace-based rules.
-- **Easy to write:** Familiar and intuitive syntax for writing lines of notes.
-- **Data-Oriented:** Fully typed data structure ensuring consistency across documents.
-- **Multiple Output Targets:** Compile seamlessly to SVG, MIDI, and more.
-- **Granular Control:** Full support for dynamics, multiple endings, and all kinds of directives.
-- **Rich Lyrics Support:** Simple lyrics templating and alignment system.
-- **Developer-First Tooling:** Built from the ground up with developer tools in mind.
+- **Human-readable & ergonomic:** Clear, uniform syntax with no whitespace rules.
+- **Easy to write:** Intuitive notation for writing notes line by line.
+- **Data-oriented:** Fully typed data for consistent documents.
+- **Multiple outputs:** Compiles to SVG, MIDI, and more.
+- **Musical control:** Covers different kinds of musical markings.
+- **Rich lyrics support:** Simple templating and alignment system.
+- **Optimized layout:** Efficient spacing with automatic lyric concatenation.
+- **Extensive styling:** Powerful styling for beautiful scores.
+- **Developer-first:** Built with developer tools in mind.
 
 ## A minimal score
 
