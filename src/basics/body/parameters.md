@@ -19,6 +19,7 @@ Some parameters are indexed: they accept an [index](./indexing.md) and are place
 | `barline`  | barline list            | yes       | [Barline](../builtins.md#barlines) such as a major double barline.        |
 | `repeat`   | number                  | no        | Number of times the jump is taken.                                        |
 | `dynamics` | dynamic list            | yes       | [Dynamic levels and changes](../builtins.md#dynamics) (sub-section only). |
+| `unison`   | number list             | no        | Voices grouped under a `[+]` line (sub-section only).                     |
 
 ```voxalfa fragment
 [$] key={G} | time={3,4} | tempo={130}
@@ -120,3 +121,20 @@ Dynamics are declared at sub-section level. They can be repeated in every sub-se
 `decresc` and `dim` are equivalent (both gradually soften).
 
 Because dynamics belong to a sub-section, different voices can have independent dynamic markings: put the voices in separate sub-sections and give each sub-section its own `[$] dynamics` line.
+
+## Unison
+
+`unison` is a sub-section parameter used with a [`[+]` unison line](./solfa.md#unison). It lists the voices that share that line and sing the same notes. Values are 1-based positions in the header `voices={...}` list and must match the next unassigned voices, in order.
+
+```voxalfa
+[$] key={C} | time={4,4} | voices={S,A,T,B}
+
+---
+
+[$] unison={1,2}
+[+] |d :r !m :f ||
+[T] |d :r !m :f ||
+[B] |d :r !m :f ||
+```
+
+Without `unison`, a `[+]` line consumes all remaining voices. The parameter is local to its sub-section; use separate sub-sections with `++` for simultaneous groups. See [Unison](./solfa.md#unison) for more details.
