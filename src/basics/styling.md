@@ -63,16 +63,17 @@ Vertical values add space above and below the header; horizontal values change i
 
 `@system` controls system spacing and the pulse grid.
 
-| Option           | Description                                                       |
-| ---------------- | ----------------------------------------------------------------- |
-| `margin`         | Space outside the system.                                         |
-| `padding`        | Space inside the system.                                          |
-| `pulse-padding`  | Extra space reserved at the end of each pulse.                    |
-| `marker-gap`     | Spacing between markers.                                          |
-| `barline-stroke` | Barline and accent thickness.                                     |
-| `brace-stroke`   | Brace thickness.                                                  |
-| `pickup`         | Pickup layout: `"offset"` or `"stretch"`. (Default: strech)       |
-| `layout`         | Barline layout: `"classic"` or `"simplified"`. (Default: classic) |
+| Option           | Description                                                                     |
+| ---------------- | ------------------------------------------------------------------------------- |
+| `margin`         | Space outside the system.                                                       |
+| `padding`        | Space inside the system.                                                        |
+| `pulse-padding`  | Extra space reserved at the end of each pulse.                                  |
+| `marker-gap`     | Spacing between markers.                                                        |
+| `voice-label`    | Voice label before the left brace: "never", "once" or "always" (Default: never) |
+| `barline-stroke` | Barline and accent thickness.                                                   |
+| `brace-stroke`   | Brace thickness.                                                                |
+| `pickup`         | Pickup layout: `"offset"` or `"stretch"`. (Default: strech)                     |
+| `layout`         | Barline layout: `"classic"` or `"simplified"`. (Default: classic)               |
 
 ```voxalfa fragment
 ;; @system margin-bottom={10} | pulse-padding={3} | marker-gap={4}
@@ -130,6 +131,7 @@ Use `@style` to change font, color, and spacing. Every style needs a `name`.
 | `lyrics-text`        | Lyrics.                               |
 | `divider-text`       | Dividers and barlines.                |
 | `footer-text`        | Footer page number.                   |
+| `voice-label`        | Voice label.                          |
 | `key-label`          | Key label.                            |
 | `time-label`         | Time label.                           |
 | `tempo-label`        | Custom tempo display label.           |
@@ -147,9 +149,10 @@ Custom names can be used in rows. See [Advanced styling](#advanced-styling).
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `font-family`      | Font family name.                                                                                                                                  |
 | `font-size`        | Font size. Must be positive.                                                                                                                       |
-| `font-style`       | `"normal"` or `"italic"`.                                                                                                                          |
+| `font-style`       | `normal` or `italic`.                                                                                                                              |
 | `font-stretch`     | `ultra-condensed`, `extra-condensed`, `condensed`, `semi-condensed`, `normal`, `semi-expanded`, `expanded`, `extra-expanded`, or `ultra-expanded`. |
 | `font-weight`      | `thin`, `extra-light`, `light`, `normal`, `medium`, `semibold`, `bold`, `extra-bold`, or `black`.                                                  |
+| `text-align`       | `left`, `center`, or `right`.                                                                                                                      |
 | `color`            | Text color.                                                                                                                                        |
 | `underline-stroke` | Underline thickness.                                                                                                                               |
 | `underline-gap`    | Space between text and underline.                                                                                                                  |
