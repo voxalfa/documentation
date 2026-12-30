@@ -18,23 +18,23 @@ A Voxalfa file can be converted to MIDI, SVG, PDF, and MusicXML. You can also tr
 
 ## A minimal score
 
-Below is a simple Voxalfa score illustrating how metadata, per voice lyrics, and multiple endings are represented in a compact way. It also demonstrates Voxalfa’s CSS-like directive system for custom visual styling.
+Below is a short round in two parts illustrating how metadata, multiple verses, lyrics, divided pulses, and navigation are represented in a compact way.
 
 Try it yourself in your [browser](https://voxalfa.github.io/playground).
 
-Download: [MIDI](assets/midi/follow-me.mid) · [PDF](assets/pdf/follow-me.pdf)
+Download: [MIDI](assets/midi/sample.mid) · [PDF](assets/pdf/sample.pdf)
 
 <div class="score-viewer-actions">
-  <button type="button" class="score-viewer-button" data-score-toggle="follow-me" data-score-svg="assets/svg/follow-me.svg" data-score-alt="Sheet music for Follow me" aria-pressed="false">
+  <button type="button" class="score-viewer-button" data-score-toggle="sample" data-score-svg="assets/svg/sample.svg" data-score-alt="Sheet music for Labor's Strong and Merry Children" aria-pressed="false">
     View rendered score
   </button>
-  <button type="button" class="score-viewer-button" data-midi="assets/midi/follow-me.mid" aria-pressed="false">
+  <button type="button" class="score-viewer-button" data-midi="assets/midi/sample.mid" aria-pressed="false">
     Play MIDI
   </button>
 </div>
 
 ```voxalfa
-{{#include assets/vfa/follow-me.vfa}}
+{{#include assets/vfa/sample.vfa}}
 ```
 
 Voxalfa is still in early development. Syntax and features may change before the first stable release. It is open-source and available on [GitHub](https://github.com/voxalfa/voxalfa).
