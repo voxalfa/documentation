@@ -1,12 +1,10 @@
 # Installation
 
-The `voxalfa` command-line tool provides formatting, validation, and conversion to MIDI, SVG, and PDF.
+The `voxalfa` command-line tool provides formatting, validation, and conversion to MIDI, MusicXML, SVG, and PDF.
 
-Voxalfa is currently in alpha stage and there is no stable release yet. We recommend using nightly builds for the moment.
+## Prebuilt binaries
 
-## Nightly binaries
-
-Prebuilt binaries are published under the [`nightly` release](https://github.com/voxalfa/voxalfa/releases/tag/nightly):
+Prebuilt binaries for stable releases are published on the [releases page](https://github.com/voxalfa/voxalfa/releases):
 
 | Platform            | Asset                         |
 | ------------------- | ----------------------------- |
@@ -20,16 +18,17 @@ Download and extract the binary for your platform, make it executable if necessa
 Example on Linux:
 
 ```bash
-chmod +x voxalfa-linux-x86_64
-mv voxalfa-linux-x86_64 ~/.local/bin/voxalfa
+tar -xzf voxalfa-linux-x86_64.tar.gz
+chmod +x voxalfa
+mv voxalfa ~/.local/bin/
 voxalfa --version
 ```
 
-Nightly builds track the `main` branch and may contain breaking changes.
+Nightly builds tracking the `main` branch are also available under the [`nightly` release](https://github.com/voxalfa/voxalfa/releases/tag/nightly). They may contain unreleased changes, including breaking changes.
 
 ## Build from source
 
-Voxalfa is a [Rust](https://rust-lang.org/) project, so you can easily build it from source with the Rust [toolchain](https://rustup.rs/).
+Voxalfa is a [Rust](https://rust-lang.org/) project, so you can build it from source with the Rust [toolchain](https://rustup.rs/).
 
 ```bash
 git clone https://github.com/voxalfa/voxalfa.git
@@ -53,21 +52,25 @@ voxalfa --help
 
 ## Command overview
 
-| Command                                 | Description                                |
-| --------------------------------------- | ------------------------------------------ |
-| `voxalfa check <files>`                 | Validate partitions and print diagnostics. |
-| `voxalfa format <files>`                | Format partitions in place.                |
-| `voxalfa format --check <files>`        | Check whether files are already formatted. |
-| `voxalfa midi <files>`                  | Convert partitions to MIDI files.          |
-| `voxalfa svg <files>`                   | Render partitions to SVG pages.            |
-| `voxalfa pdf <files>`                   | Render partitions to PDF.                  |
-| `voxalfa lyrics --voice <voice> <file>` | Extract the resolved lyrics for one voice. |
+| Command                                 | Description                                  |
+| --------------------------------------- | -------------------------------------------- |
+| `voxalfa check <files>`                 | Validate scores and print diagnostics.       |
+| `voxalfa format <files>`                | Format scores in place.                      |
+| `voxalfa format --check <files>`        | Check whether files are already formatted.   |
+| `voxalfa header <file>`                 | Dump header metadata and parameters as JSON. |
+| `voxalfa midi <files>`                  | Convert scores to MIDI files.                |
+| `voxalfa xml <files>`                   | Convert scores to MusicXML files.            |
+| `voxalfa svg <files>`                   | Render scores to SVG pages.                  |
+| `voxalfa pdf <files>`                   | Render scores to PDF.                        |
+| `voxalfa lyrics --voice <voice> <file>` | Extract the resolved lyrics for one voice.   |
+| `voxalfa link <file> [--tokens <file>]` | Link tokenized lyrics to a score.            |
 
 For example:
 
 ```bash
 voxalfa check score.vfa
 voxalfa midi score.vfa
+voxalfa xml score.vfa -o score.xml
 voxalfa svg score.vfa -o score.svg
 voxalfa pdf score.vfa -o score.pdf
 ```

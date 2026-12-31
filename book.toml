@@ -7,8 +7,7 @@ language = "en"
 default-theme = "rust"
 preferred-dark-theme = "ayu"
 git-repository-url = "https://github.com/voxalfa/voxalfa-docs"
-additional-css = ["theme/score.css", "theme/code.css"]
-additional-js = ["./js/tone.js", "./js/midi.js", "./js/script.js" ]
+additional-css = ["theme/code.css"]
 
 [preprocessor.tsitter.languages.voxalfa]
 git = "https://github.com/voxalfa/voxalfa"
